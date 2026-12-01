@@ -1,0 +1,17 @@
+# Joy to the World (tune "Antioch", Lowell Mason 1839), in C. Melody checked against Mason's
+# soprano line (Wikipedia score source). The opening is a C major scale down from C5.
+title: Joy to the World
+composer: Lowell Mason (after Handel)
+key: C
+time: 2/4
+tempo: 90
+R: C5/q^5 B4/e.^4 A4/s^3 | G4/q.^2 F4/e^1 | E4/q^3 D4/q^2 | C4/q.^1 G4/e^1 |
+R: A4/q.^2 A4/e | B4/q.^3 B4/e | C5/h^4~ | C5/q. C5/e |
+R: C5/e^4 B4/e^3 A4/e^2 G4/e^1 | G4/e. F4/s^3 E4/e^2 C5/e^5 | C5/e^5 B4/e^4 A4/e^3 G4/e^2 | G4/e. F4/s^1 E4/e^2 E4/e |
+R: E4/e E4/e E4/e E4/s F4/s^3 | G4/q.^4 F4/s^3 E4/s^2 | D4/e^1 D4/e D4/e D4/s E4/s^2 | F4/q.^3 E4/s^2 D4/s^1 |
+R: E4/e^2 C5/q^5 A4/e^3 | G4/e.^3 F4/s^2 E4/e^1 F4/e^2 | E4/q^1 D4/q^2 | C4/h^1
+L: C3/h^5 | C3/h | G3/h^1 | C3/h^5 |
+L: F3/h^2 | G3/h^1 | C3/h^5 | C3/h |
+L: C3/h | C3/h | C3/h | C3/h |
+L: C3/h | G3/h^1 | G3/h | C3/h^5 |
+L: C3/h | G3/h^1 | G3/h | C3/h^5

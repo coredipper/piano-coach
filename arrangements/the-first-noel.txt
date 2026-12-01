@@ -1,0 +1,22 @@
+# The First Noel, in C: verse (two lines with the same tune), then the refrain "Noel, Noel".
+# Right hand: thumb under to F4 in "C D E F", 3 over the thumb to E4. Left hand: C3 (5) F3 (2) G3 (1).
+title: The First Noel
+composer: Traditional (Cornish)
+key: C
+time: 3/4
+tempo: 100
+pickup: 1
+R: E4/e^3 D4/e^2 |
+R: C4/q.^1 D4/e^2 E4/e^3 F4/e^1 | G4/h^2 A4/e^3 B4/e^4 | C5/q^5 B4/q^4 A4/q^3 | G4/h^2 A4/e^3 B4/e^4 |
+R: C5/q^5 B4/q^4 A4/q^3 | G4/q^2 A4/q^3 B4/q^4 | C5/q^5 G4/q^2 F4/q^1 | E4/h^3 E4/e D4/e^2 |
+R: C4/q.^1 D4/e^2 E4/e^3 F4/e^1 | G4/h^2 A4/e B4/e | C5/q^5 B4/q A4/q | G4/h^2 A4/e B4/e |
+R: C5/q^5 B4/q A4/q | G4/q^2 A4/q B4/q | C5/q^5 G4/q^2 F4/q^1 | E4/q^3 r/q E4/e D4/e^2 |
+R: C4/q.^1 D4/e^2 E4/e^3 F4/e^1 | G4/h^2 C5/e^5 B4/e^4 | A4/h^3 A4/q | G4/h.^2 |
+R: C5/q^5 B4/q^4 A4/q^3 | G4/q^2 A4/q^3 B4/q^4 | C5/q^5 G4/q^2 F4/q^1 | E4/h.^3
+L: r/q |
+L: C3/h.^5 | G3/h.^1 | F3/h.^2 | C3/h.^5 |
+L: F3/h.^2 | C3/h.^5 | G3/h.^1 | C3/h.^5 |
+L: C3/h. | G3/h.^1 | F3/h.^2 | C3/h.^5 |
+L: F3/h.^2 | C3/h.^5 | G3/h.^1 | C3/h.^5 |
+L: C3/h. | G3/h.^1 | F3/h.^2 | C3/h.^5 |
+L: F3/h.^2 | G3/h.^1 | G3/h. | C3/h.^5

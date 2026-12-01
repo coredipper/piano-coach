@@ -1,0 +1,18 @@
+# We Wish You a Merry Christmas, in G. Right hand moves between two positions:
+# D4 = 1 (D E F# G A) and G4 = 1 (G A B C D). Left hand: G2 (5) A2 (4) B2 (3) C3 (2) D3 (1).
+title: We Wish You a Merry Christmas
+composer: Traditional (English)
+key: G
+time: 3/4
+tempo: 108
+pickup: 1
+R: D4/q^1 |
+R: G4/q^4 G4/e A4/e^5 G4/e^4 F#4/e^3 | E4/q^2 E4/q E4/q | A4/q^2 A4/e B4/e^3 A4/e^2 G4/e^1 | F#4/q^3 D4/q^1 D4/q |
+R: B4/q^3 B4/e C5/e^4 B4/e^3 A4/e^2 | G4/q^4 E4/q^2 D4/e^1 D4/e | E4/q^2 A4/q^5 F#4/q^3 | G4/h^4 D4/q^1 |
+R: G4/q^4 G4/q G4/q | F#4/h^3 F#4/q | G4/q^4 F#4/q^3 E4/q^2 | D4/h^1 A4/q^5 |
+R: B4/q^3 A4/e^2 A4/e G4/e^1 G4/e | D5/q^5 D4/q^1 D4/e D4/e | E4/q^2 A4/q^5 F#4/q^3 | G4/h.^4
+L: r/q |
+L: G2/h.^5 | C3/h.^2 | A2/h.^4 | D3/h.^1 |
+L: B2/h.^3 | C3/h.^2 | C3/h^2 D3/q^1 | G2/h.^5 |
+L: G2/h. | D3/h.^1 | A2/h.^4 | D3/h.^1 |
+L: G2/h.^5 | B2/h.^3 | C3/h^2 D3/q^1 | G2/h.^5

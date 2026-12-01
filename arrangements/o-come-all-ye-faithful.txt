@@ -1,0 +1,21 @@
+# O Come, All Ye Faithful (Adeste Fideles), in G. Melody checked against the Wikipedia score source.
+# Right hand positions: D4 = 1 (D E F# G A) and G4 = 1 (G A B C D).
+# Left hand: G2 (5) C3 (2) D3 (1).
+title: O Come, All Ye Faithful
+composer: John Francis Wade
+key: G
+time: 4/4
+tempo: 96
+pickup: 1
+R: G4/q^4 |
+R: G4/h^4 D4/q^1 G4/q^4 | A4/h^5 D4/h^1 | B4/q^3 A4/q^2 B4/q^3 C5/q^4 | B4/h^3 A4/q^2 G4/q^1 |
+R: G4/h^4 F#4/q^3 E4/q^2 | F#4/q^1 G4/q^2 A4/q^3 B4/q^4 | F#4/h^3 E4/q.^2 D4/e^1 | D4/w^1 |
+R: D5/h^5 C5/q^4 B4/q^3 | C5/h^4 B4/h^3 | A4/q^2 B4/q^3 G4/q^1 A4/q^2 | F#4/h^3 D4/q^1 G4/q^4 |
+R: G4/q^4 F#4/q^3 G4/q^4 A4/q^5 | G4/h^4 D4/q^1 B4/q^3 | B4/q^3 A4/q^2 B4/q^3 C5/q^4 | B4/h^3 A4/q^2 B4/q^3 |
+R: C5/q^4 B4/q^3 A4/q^2 G4/q^1 | F#4/h^1 G4/q^2 C5/q^5 | B4/h^4 A4/q.^3 G4/e^2 | G4/w^2
+L: r/q |
+L: G2/w^5 | D3/w^1 | G2/w^5 | G2/h^5 D3/h^1 |
+L: G2/h^5 D3/h^1 | D3/h^1 G2/h^5 | D3/w^1 | D3/w |
+L: G2/w^5 | C3/h^2 G2/h^5 | D3/h^1 C3/h^2 | D3/h.^1 r/q |
+L: G2/w^5 | G2/w | G2/h^5 C3/h^2 | G2/h^5 D3/h^1 |
+L: C3/h^2 D3/h^1 | D3/h^1 G2/h^5 | G2/h^5 D3/h^1 | G2/w^5

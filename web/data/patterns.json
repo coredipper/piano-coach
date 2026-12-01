@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "about": "Middle C is C4 (MIDI 60); Yamaha manuals call it C3. fingers: 1 = thumb ... 5 = little finger. beats: length of each note in beats (default 1). kind: technique or melody.",
+  "patterns": {
+    "c-five-finger-rh": {
+      "title": "C five-finger pattern, right hand",
+      "kind": "technique",
+      "hand": "RH",
+      "notes": ["C4", "D4", "E4", "F4", "G4", "F4", "E4", "D4", "C4"],
+      "fingers": [1, 2, 3, 4, 5, 4, 3, 2, 1]
+    },
+    "c-five-finger-lh": {
+      "title": "C five-finger pattern, left hand",
+      "kind": "technique",
+      "hand": "LH",
+      "notes": ["C3", "D3", "E3", "F3", "G3", "F3", "E3", "D3", "C3"],
+      "fingers": [5, 4, 3, 2, 1, 2, 3, 4, 5]
+    },
+    "g-five-finger-rh": {
+      "title": "G five-finger pattern, right hand",
+      "kind": "technique",
+      "hand": "RH",
+      "notes": ["G4", "A4", "B4", "C5", "D5", "C5", "B4", "A4", "G4"],
+      "fingers": [1, 2, 3, 4, 5, 4, 3, 2, 1]
+    },
+    "g-five-finger-lh": {
+      "title": "G five-finger pattern, left hand",
+      "kind": "technique",
+      "hand": "LH",
+      "notes": ["G2", "A2", "B2", "C3", "D3", "C3", "B2", "A2", "G2"],
+      "fingers": [5, 4, 3, 2, 1, 2, 3, 4, 5]
+    },
+    "f-five-finger-rh": {
+      "title": "F five-finger pattern, right hand (B flat is a black key)",
+      "kind": "technique",
+      "hand": "RH",
+      "notes": ["F4", "G4", "A4", "Bb4", "C5", "Bb4", "A4", "G4", "F4"],
+      "fingers": [1, 2, 3, 4, 5, 4, 3, 2, 1]
+    },
+    "f-five-finger-lh": {
+      "title": "F five-finger pattern, left hand (B flat is a black key)",
+      "kind": "technique",
+      "hand": "LH",
+      "notes": ["F3", "G3", "A3", "Bb3", "C4", "Bb3", "A3", "G3", "F3"],
+      "fingers": [5, 4, 3, 2, 1, 2, 3, 4, 5]
+    },
+    "c-major-scale-rh": {
+      "title": "C major scale, one octave, right hand (thumb under after E; finger 3 over on the way down)",
+      "kind": "technique",
+      "hand": "RH",
+      "notes": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5", "B4", "A4", "G4", "F4", "E4", "D4", "C4"],
+      "fingers": [1, 2, 3, 1, 2, 3, 4, 5, 4, 3, 2, 1, 3, 2, 1]
+    },
+    "c-major-scale-lh": {
+      "title": "C major scale, one octave, left hand (finger 3 over after G; thumb under on the way down)",
+      "kind": "technique",
+      "hand": "LH",
+      "notes": ["C3", "D3", "E3", "F3", "G3", "A3", "B3", "C4", "B3", "A3", "G3", "F3", "E3", "D3", "C3"],
+      "fingers": [5, 4, 3, 2, 1, 3, 2, 1, 2, 3, 1, 2, 3, 4, 5]
+    },
+    "hot-cross-buns-rh": {
+      "title": "Hot Cross Buns (traditional), right hand, C position",
+      "kind": "melody",
+      "hand": "RH",
+      "notes": ["E4", "D4", "C4", "E4", "D4", "C4", "C4", "C4", "C4", "C4", "D4", "D4", "D4", "D4", "E4", "D4", "C4"],
+      "fingers": [3, 2, 1, 3, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 2, 1],
+      "beats": [1, 1, 2, 1, 1, 2, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 2]
+    },
+    "mary-had-a-little-lamb-rh": {
+      "title": "Mary Had a Little Lamb (traditional), right hand, C position",
+      "kind": "melody",
+      "hand": "RH",
+      "notes": ["E4", "D4", "C4", "D4", "E4", "E4", "E4", "D4", "D4", "D4", "E4", "G4", "G4",
+                "E4", "D4", "C4", "D4", "E4", "E4", "E4", "E4", "D4", "D4", "E4", "D4", "C4"],
+      "fingers": [3, 2, 1, 2, 3, 3, 3, 2, 2, 2, 3, 5, 5,
+                  3, 2, 1, 2, 3, 3, 3, 3, 2, 2, 3, 2, 1],
+      "beats": [1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4]
+    },
+    "ode-to-joy-rh": {
+      "title": "Ode to Joy (Beethoven), right hand, C position",
+      "kind": "melody",
+      "hand": "RH",
+      "notes": ["E4", "E4", "F4", "G4", "G4", "F4", "E4", "D4", "C4", "C4", "D4", "E4", "E4", "D4", "D4",
+                "E4", "E4", "F4", "G4", "G4", "F4", "E4", "D4", "C4", "C4", "D4", "E4", "D4", "C4", "C4"],
+      "fingers": [3, 3, 4, 5, 5, 4, 3, 2, 1, 1, 2, 3, 3, 2, 2,
+                  3, 3, 4, 5, 5, 4, 3, 2, 1, 1, 2, 3, 2, 1, 1],
+      "beats": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 0.5, 2,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 0.5, 2]
+    }
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Songs check running</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #checks { margin: 0; padding: 12px 28px; font: 15px/1.5 var(--sans); }
+    .pass { color: var(--right); }
+    .fail { color: var(--wrong); }
+  </style>
+  <script type="module">
+    // End-to-end check of the Songs mode without a keyboard: a fake MIDI input plays measure 1 of
+    // "Ode to Joy (easy)" (right hand, one wrong key), then Listen runs. Takes are not saved.
+    // Needs the song ode-to-joy-easy. The tab title says PASS or FAIL.
+    import * as songsMode from "./js/modes/songs.js";
+    import { Keyboard } from "./js/keyboard.js";
+    import { setLanguage } from "./js/i18n.js";
+
+    setLanguage("en", { save: false });   // the checks read English labels; keep the language you chose
+
+    class FakeMidi extends EventTarget {
+      constructor() {
+        super();
+        this.down = new Map();
+        this.sent = [];
+        this.output = { name: "fake" };
+      }
+      send(bytes) { this.sent.push([...bytes]); }
+      key(type, note) {
+        if (type === "on") this.down.set(note, 1);
+        else this.down.delete(note);
+        this.dispatchEvent(new CustomEvent("note", { detail: { type, note, vel: 70, ch: 1, t: performance.now() } }));
+      }
+    }
+
+    const checks = [];
+    const check = (name, ok, detail = "") => checks.push({ name, ok: Boolean(ok), detail });
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    async function waitFor(test, ms = 8000) {
+      for (let waited = 0; waited < ms; waited += 50) {
+        if (test()) return true;
+        await sleep(50);
+      }
+      return false;
+    }
+
+    const midi = new FakeMidi();
+    const keyboard = new Keyboard(document.getElementById("keyboard"));
+    const panel = document.getElementById("panel");
+    const saved = [];
+    const api = {
+      songs: async () => (await (await fetch("/api/songs")).json()).songs,
+      song: async (id) => (await fetch(`/api/songs/${id}`)).json(),
+      score: async (id) => (await fetch(`/api/songs/${id}/score`)).text(),
+      save: async (take) => { saved.push(take); return {}; },   // {} = no server summary: the page makes its own
+      importSong: async () => { throw new Error("not used here"); },
+    };
+    const button = (text) => [...panel.querySelectorAll("button")].find((b) => b.textContent === text);
+    const status = () => panel.querySelector(".status")?.textContent ?? "";
+
+    try {
+      history.replaceState(null, "", "#songs/ode-to-joy-easy");
+      songsMode.start({
+        midi, keyboard, api, panel, localIso: () => new Date().toISOString(),
+        staff: document.getElementById("staff"), page: document.querySelector(".page"),
+      });
+      check("the song opens and the score is drawn", await waitFor(() => status().includes("Practice waits")), status());
+
+      const last = panel.querySelector('select[aria-label="Last measure"]');
+      last.value = "0";
+      last.dispatchEvent(new Event("change"));
+      check("measures 1 to 1 have 4 right-hand steps", status().includes("measures 1 to 1: 4 steps"), status());
+
+      button("Practice").click();
+      check("practice shows the first step", status().startsWith("Play the highlighted note"), status());
+      check("the key of the first note is marked", keyboard.tone(64) === "hint");
+      const play = (note) => { midi.key("on", note); midi.key("off", note); };
+      play(64);
+      play(64);
+      midi.key("on", 62);
+      check("a wrong key is reported", status().startsWith("Not D4"), status());
+      check("a wrong key is red while it is down", keyboard.tone(62) === "wrong");
+      midi.key("off", 62);
+      play(65);
+      play(67);
+      check("the take is saved after the last step", await waitFor(() => saved.length === 1), `${saved.length} takes`);
+      const steps = saved[0]?.results.steps ?? [];
+      check("the take has 4 steps, one with a wrong key",
+        steps.length === 4 && steps[2].wrong.join() === "D4" && steps.filter((s) => s.wrong.length).length === 1,
+        JSON.stringify(steps.map((s) => [s.notes.join(" "), s.wrong.join(" ")])));
+      check("the take is a songs take for this song",
+        saved[0]?.mode === "songs" && saved[0]?.label === "ode-to-joy-easy" && saved[0]?.results.hands === "R");
+      check("the result says 3 of 4", panel.querySelector(".result")?.textContent.includes("3 of 4 steps right"),
+        panel.querySelector(".result")?.textContent);
+      const colored = [...document.querySelectorAll("#sheet-box path")].filter((p) => p.style.fill).length;
+      check("played notes are colored on the score", colored >= 4, `${colored} colored paths`);
+
+      button("Listen").click();
+      check("listen sends notes to the keyboard", await waitFor(() => midi.sent.some((m) => m[0] === 0x90)),
+        `${midi.sent.length} messages`);
+      button("Stop").click();
+      check("stop sends All Notes Off", midi.sent.some((m) => m[0] === 0xb0 && m[1] === 123));
+      check("after stop, Practice works again", button("Practice") && !button("Practice").disabled);
+    } catch (error) {
+      check("no error", false, error.stack);
+    }
+
+    songsMode.stop();
+    const list = document.getElementById("checks");
+    for (const { name, ok, detail } of checks) {
+      const item = document.createElement("li");
+      item.className = ok ? "pass" : "fail";
+      item.textContent = ok ? name : `${name}: ${detail}`;
+      list.append(item);
+    }
+    const failed = checks.filter((c) => !c.ok).length;
+    document.title = failed ? `FAIL ${failed}/${checks.length}` : `PASS ${checks.length}/${checks.length}`;
+  </script>
+</head>
+<body>
+  <ol id="checks"></ol>
+  <main class="stand">
+    <section class="page" id="sheet-box" aria-label="Music">
+      <svg id="staff" viewBox="0 0 420 300"></svg>
+    </section>
+    <aside class="panel" id="panel"></aside>
+  </main>
+  <footer class="keys"><svg id="keyboard"></svg></footer>
+</body>
+</html>

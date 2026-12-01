@@ -1,0 +1,13 @@
+# Personal data and your own song library: they stay on your computer
+sessions/
+songs/
+prints/
+
+# Build outputs (see README for the build commands)
+tools/rec
+tools/pdfpage
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

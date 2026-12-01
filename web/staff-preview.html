@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff preview</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: block; padding: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    figure { margin: 0; }
+    figcaption { margin-top: 8px; font: 15px/1.4 var(--sans); }
+  </style>
+  <script type="module">
+    // Visual test cases for staff.js. Check them by eye after a change to the notation.
+    import { NOTE_X, renderStaff } from "./js/staff.js";
+
+    const cases = [
+      ["Empty grand staff", []],
+      ["Middle C on both staves", [
+        { name: "C4", clef: "treble" }, { name: "C4", clef: "bass", x: NOTE_X + 60 }]],
+      ["Ledger lines: A3 and C6 (treble), C2 and E4 (bass)", [
+        { name: "A3", clef: "treble", x: NOTE_X - 60 }, { name: "C6", clef: "treble" },
+        { name: "C2", clef: "bass", x: NOTE_X + 60 }, { name: "E4", clef: "bass", x: NOTE_X + 120 }]],
+      ["Sharps and flats: F#4, Bb4, Eb3", [
+        { name: "F#4", clef: "treble", x: NOTE_X - 50 }, { name: "Bb4", clef: "treble", x: NOTE_X + 30 },
+        { name: "Eb3", clef: "bass", x: NOTE_X + 100 }]],
+      ["Chord C4 D4 E4 (the second moves right)", [
+        { name: "C4", clef: "treble" }, { name: "D4", clef: "treble" }, { name: "E4", clef: "treble" }]],
+      ["Drill colors: wrong D4 next to E4; right G3", [
+        { name: "E4", clef: "treble", label: "E4" },
+        { name: "D4", clef: "treble", tone: "wrong", x: NOTE_X + 70, label: "D4" },
+        { name: "G3", clef: "bass", tone: "right" }]],
+    ];
+
+    const grid = document.querySelector(".grid");
+    for (const [caption, notes] of cases) {
+      const figure = document.createElement("figure");
+      const page = document.createElement("div");
+      page.className = "page";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 420 300");
+      page.append(svg);
+      const label = document.createElement("figcaption");
+      label.textContent = caption;
+      figure.append(page, label);
+      grid.append(figure);
+      renderStaff(svg, notes);
+    }
+    document.title = "Staff preview ready";
+  </script>
+</head>
+<body>
+  <div class="grid"></div>
+</body>
+</html>

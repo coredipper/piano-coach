@@ -1,0 +1,18 @@
+# Auld Lang Syne, in F (the melody has no B-flat). Melody checked against the Wikipedia score
+# source. Right hand reaches D5 with finger 5. Left hand: Bb2 (5) C3 (4) F3 (1).
+title: Auld Lang Syne
+composer: Traditional (Scottish), words by Robert Burns
+key: F
+time: 4/4
+tempo: 80
+pickup: 1
+R: C4/q^1 |
+R: F4/q.^1 F4/e F4/q A4/q^3 | G4/q.^2 F4/e^1 G4/q^2 A4/q^3 | F4/q.^1 F4/e A4/q^2 C5/q^4 | D5/h.^5 D5/q |
+R: C5/q.^4 A4/e^2 A4/q F4/q^1 | G4/q.^2 F4/e^1 G4/q^2 A4/q^3 | F4/q.^4 D4/e^2 D4/q C4/q^1 | F4/h.^1 D5/q^5 |
+R: C5/q.^4 A4/e^2 A4/q F4/q^1 | G4/q.^2 F4/e^1 G4/q^2 D5/q^5 | C5/q.^4 A4/e^2 A4/q C5/q^4 | D5/h.^5 D5/q |
+R: C5/q.^4 A4/e^2 A4/q F4/q^1 | G4/q.^2 F4/e^1 G4/q^2 A4/q^3 | F4/q.^4 D4/e^2 D4/q C4/q^1 | F4/h.^4
+L: r/q |
+L: F3/w^1 | C3/w^4 | F3/w^1 | Bb2/w^5 |
+L: F3/w^1 | C3/w^4 | Bb2/h^5 C3/h^4 | F3/w^1 |
+L: F3/w | C3/w^4 | F3/w^1 | Bb2/w^5 |
+L: F3/w^1 | C3/w^4 | Bb2/h^5 C3/h^4 | F3/h.^1

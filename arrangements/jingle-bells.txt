@@ -1,0 +1,15 @@
+# Jingle Bells, chorus. Right hand in C position (C4 = finger 1) the whole song.
+# Left hand: C3 (5), F3 (2), G3 (1).
+title: Jingle Bells
+composer: James Lord Pierpont
+key: C
+time: 4/4
+tempo: 104
+R: E4/q^3 E4/q E4/h | E4/q E4/q E4/h | E4/q G4/q^5 C4/q.^1 D4/e^2 | E4/w^3 |
+R: F4/q^4 F4/q F4/q. F4/e | F4/q E4/q^3 E4/q E4/e E4/e | E4/q D4/q^2 D4/q E4/q^3 | D4/h^2 G4/h^5 |
+R: E4/q^3 E4/q E4/h | E4/q E4/q E4/h | E4/q G4/q^5 C4/q.^1 D4/e^2 | E4/w^3 |
+R: F4/q^4 F4/q F4/q. F4/e | F4/q E4/q^3 E4/q E4/e E4/e | G4/q^5 G4/q F4/q^4 D4/q^2 | C4/w^1
+L: C3/h^5 G3/h^1 | C3/h G3/h | C3/h G3/h | C3/w^5 |
+L: F3/w^2 | C3/w^5 | G3/w^1 | G3/w |
+L: C3/h^5 G3/h^1 | C3/h G3/h | C3/h G3/h | C3/w^5 |
+L: F3/w^2 | C3/w^5 | G3/w^1 | C3/w^5

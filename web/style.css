@@ -1,0 +1,275 @@
+/* Piano coach. The page is always paper: black notes on white, also in dark mode.
+   The screen copies the instrument: music stand above, keys below. */
+:root {
+  --stand: #E4E8EE;
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --text: #1C2431;
+  --muted: #586375;
+  --edition: #213F6B;
+  --edition-ink: #F2F5FA;
+  --action: #213F6B;         /* buttons; brighter than the header in dark mode */
+  --right: #1F7A4A;
+  --wrong: #B42318;
+  --hint: #C27C0E;
+  --pressed: #3E6EC0;
+  --key-edge: #8F99A8;
+  --black-key: #15181D;
+  --paper-text: #1C2431;     /* text on the white page; the same in dark mode */
+  --paper-muted: #586375;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --stand: #18202C;
+    --text: #E6EAF1;
+    --muted: #A2ACBC;
+    --edition: #11233F;
+    --action: #3B67AD;
+    --key-edge: #4A5567;
+    --pressed: #5B8BDB;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* also for elements that have their own display rule */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--stand);
+  color: var(--text);
+  font: 16px/1.5 var(--sans);
+}
+
+/* Header bar */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 12px 28px;
+  background: var(--edition);
+  color: var(--edition-ink);
+}
+.brand { margin: 0; font: 600 21px/1 var(--serif); }
+.modes { display: flex; gap: 22px; }
+.modes button {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font: 500 16px/1 var(--sans);
+  padding: 8px 0 6px;
+  opacity: 0.78;
+  cursor: pointer;
+}
+.modes button:hover { opacity: 1; }
+.modes button[aria-pressed="true"] { opacity: 1; border-bottom-color: currentColor; }
+.device { margin: 0 0 0 auto; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.device::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #9AA4B2; }
+.device[data-state="ok"]::before { background: #5BD08A; }
+.device[data-state="none"]::before,
+.device[data-state="denied"]::before,
+.device[data-state="unsupported"]::before { background: #F27B6B; }
+.bar :focus-visible { outline-color: var(--edition-ink); }
+.brand, .modes, .langs { flex: none; white-space: nowrap; }   /* only the status text wraps */
+
+/* Language switch at the end of the bar: the chosen language is a light chip */
+.langs { display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: rgb(255 255 255 / 0.1); }
+.langs button {
+  appearance: none;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.06em;
+  padding: 6px 8px;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.langs button:hover { opacity: 1; }
+.langs button[aria-pressed="true"] { opacity: 1; background: var(--edition-ink); color: var(--edition); }
+
+/* Music stand: the page and the panel */
+.stand {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+  gap: 40px;
+  align-items: start;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 28px 24px;
+}
+.page {
+  background: var(--paper);
+  border-radius: 3px;
+  padding: 18px 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 18px 40px -24px rgba(16, 24, 40, 0.45);
+}
+#staff { display: block; width: 100%; height: auto; }
+
+.panel { padding-top: 8px; }
+.big-name { margin: 0 0 12px; font: 400 clamp(48px, 7vw, 72px)/1 var(--serif); }
+.big-name.many { font-size: clamp(32px, 4vw, 40px); }
+.detail { margin: 0 0 20px; font: 18px/1.55 var(--serif); color: var(--muted); max-width: 36ch; }
+.detail.wrong { color: var(--wrong); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.level { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+select {
+  font: 500 16px var(--sans);
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--key-edge);
+  background: #FFFFFF;
+  color: #1C2431;
+}
+.action {
+  font: 600 16px var(--sans);
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--action);
+  color: var(--edition-ink);
+  cursor: pointer;
+}
+.action:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid var(--pressed); outline-offset: 2px; }
+.result { margin-top: 24px; font: 18px/1.55 var(--serif); max-width: 36ch; }
+.result p { margin: 0 0 8px; }
+
+/* Keys */
+.keys { padding: 0 28px 28px; }
+#keyboard { display: block; width: 100%; max-width: 1180px; margin: 0 auto; height: auto; }
+
+/* Staff drawing */
+.staff-line, .system-line { stroke: var(--ink); stroke-width: 1; }
+.clef { fill: var(--ink); font-family: "Apple Symbols", "Noto Music", "Bravura Text", "Segoe UI Symbol", serif; }
+.clef.treble { font-size: 112px; }   /* about 7 staff spaces tall, as in printed music */
+.clef.bass { font-size: 57px; }      /* its two dots sit on both sides of the F3 line */
+.note { color: var(--ink); }
+.note.tone-right { color: var(--right); }
+.note.tone-wrong { color: var(--wrong); }
+.note.tone-hint { color: var(--hint); }
+.head { fill: currentColor; }
+.hole { fill: var(--paper); }
+.ledger { stroke: var(--ink); stroke-width: 1.4; }
+.accidental { fill: currentColor; font: 22px var(--serif); text-anchor: middle; }
+.note-label {
+  fill: currentColor;
+  font: 600 13px var(--sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* Keyboard drawing */
+.white-key { fill: #FFFFFF; stroke: var(--key-edge); stroke-width: 1; }
+.black-key { fill: var(--black-key); }
+.white-key.is-down, .black-key.is-down { fill: var(--pressed); }
+.white-key.is-right, .black-key.is-right { fill: var(--right); }
+.white-key.is-wrong, .black-key.is-wrong { fill: var(--wrong); }
+.white-key.is-hint, .black-key.is-hint { fill: var(--hint); }
+.white-key.is-play, .black-key.is-play { fill: var(--pressed); }
+.key-label { fill: var(--muted); font: 500 11px var(--sans); text-anchor: middle; }
+.key-label.middle-c { fill: var(--text); font-weight: 700; }
+.middle-c-dot { fill: var(--key-edge); }
+
+/* Songs: the library is a songbook's contents page; a song shows its score on the page */
+.sheet { color: var(--paper-text); }
+.score { min-height: 240px; }
+.contents { padding: 12px 28px 24px; }
+.contents-title { margin: 0 0 12px; font: 600 24px/1.2 var(--serif); }
+.contents-list { list-style: none; margin: 0; padding: 0; }
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.entry-title { font: 20px/1.3 var(--serif); }
+.entry-composer { font: italic 16px/1.3 var(--serif); color: var(--paper-muted); }
+.entry-leader { flex: 1; min-width: 24px; border-bottom: 1px dotted #9AA4B2; }
+.entry-size { font: 14px var(--sans); color: var(--paper-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry:hover .entry-title { text-decoration: underline; text-underline-offset: 4px; }
+.contents-empty { margin: 0; font: 18px/1.5 var(--serif); color: var(--paper-muted); }
+.hint-text { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.status { margin: 14px 0 0; font: 18px/1.5 var(--serif); }
+.status.wrong { color: var(--wrong); }
+.song-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 14px; }
+.song-title { margin: 0; font: 400 30px/1.15 var(--serif); }
+.song-composer { font: italic 18px var(--serif); color: var(--muted); }
+.back {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--muted);
+  font: 500 15px var(--sans);
+  cursor: pointer;
+}
+.back:hover { color: var(--text); text-decoration: underline; }
+.segmented { display: inline-flex; border: 1px solid var(--key-edge); border-radius: 6px; overflow: hidden; }
+.segmented button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 500 15px var(--sans);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.segmented button + button { border-left: 1px solid var(--key-edge); }
+.segmented button[aria-pressed="true"] { background: var(--action); color: var(--edition-ink); }
+.segmented button:disabled { cursor: default; opacity: 0.6; }
+.range, .check { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.check { cursor: pointer; }
+.action.quiet { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--key-edge); }
+.controls + .controls { margin-top: 12px; }
+.file-notes { margin: 14px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+body.dropping .page { outline: 3px dashed var(--pressed); outline-offset: 4px; }
+
+/* A song fills the window: controls on top, the score takes the rest and scrolls, the keys stay visible */
+body[data-view="song"] { height: 100vh; }
+body[data-view="song"] .stand {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(220px, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  min-height: 0;
+  padding-top: 18px;
+  padding-bottom: 16px;
+}
+body[data-view="song"] .panel { order: -1; padding-top: 0; }
+body[data-view="song"] .page { min-height: 0; padding: 4px 10px; overflow: auto; }
+body[data-mode="songs"] #keyboard { max-height: 130px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .head { transition: fill 0.15s; }
+  .white-key, .black-key { transition: fill 0.08s; }
+}
+
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; gap: 12px 20px; padding: 12px 16px; }
+  .device { margin-left: 0; width: 100%; order: 1; }   /* status on its own row, under the switches */
+  .langs { margin-left: auto; }
+  .stand { grid-template-columns: 1fr; gap: 20px; padding: 16px; }
+  .keys { padding: 0 16px 16px; }
+}

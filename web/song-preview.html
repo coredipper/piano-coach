@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Song preview</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: block; padding: 24px; }
+    .page { max-width: 1100px; }
+    #report { margin: 0 0 12px; font: 16px/1.5 var(--sans); }
+  </style>
+  <script type="module">
+    // Check of score.js with OSMD: the cursor must find every step of a song, and the colors must show.
+    // Open /song-preview.html?song=<id> (default: ode-to-joy-easy). The tab title says PASS or FAIL.
+    import { Score } from "./js/score.js";
+    import { buildSteps } from "./js/song-steps.js";
+
+    const id = new URLSearchParams(location.search).get("song") ?? "ode-to-joy-easy";
+    const report = document.getElementById("report");
+    const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    try {
+      const [song, xml] = await Promise.all([
+        fetch(`/api/songs/${id}`).then((r) => r.json()),
+        fetch(`/api/songs/${id}/score`).then((r) => r.text()),
+      ]);
+      const score = new Score(document.getElementById("score"));
+      await score.show(xml);
+      const steps = buildSteps(song, { hands: "RL" });
+      const missed = steps.filter((step) => !score.goTo(step.m, step.off))
+        .map((step) => `measure ${song.measures[step.m].n} + ${step.off} beats`);
+      // As in a practice run: 6 steps done (the 4th with a mistake), then the next step.
+      const right = buildSteps(song, { hands: song.notes.some((n) => n.hand === "R") ? "R" : "L" });
+      right.slice(0, 6).forEach((step, i) => {
+        score.goTo(step.m, step.off);
+        score.paint(step.staves, css(i === 3 ? "--wrong" : "--right"));
+      });
+      if (right[6]) {
+        score.goTo(right[6].m, right[6].off);
+        score.paint(right[6].staves, css("--hint"));
+      }
+      report.textContent = missed.length
+        ? `The cursor missed ${missed.length} of ${steps.length} steps: ${missed.slice(0, 6).join("; ")}`
+        : `The cursor found all ${steps.length} steps of "${song.title}".`;
+      document.title = missed.length ? `FAIL ${missed.length}/${steps.length}` : `PASS ${steps.length}/${steps.length}`;
+    } catch (error) {
+      report.textContent = `Error: ${error.message}`;
+      document.title = "FAIL error";
+    }
+  </script>
+</head>
+<body>
+  <p id="report">Loading…</p>
+  <section class="page"><div id="score" class="score"></div></section>
+</body>
+</html>

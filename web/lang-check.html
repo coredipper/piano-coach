@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Language check running</title>
+  <style>
+    body { margin: 16px; font: 15px/1.5 "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; }
+    .pass { color: #1F7A4A; }
+    .fail { color: #B42318; }
+    iframe { width: 1100px; height: 640px; border: 1px solid #8F99A8; }
+  </style>
+</head>
+<body>
+  <ul id="checks"></ul>
+  <iframe id="app" src="index.html#songs/ode-to-joy-easy" title="App"></iframe>
+  <script type="module">
+    // Checks the language switch in the real app (in a frame): the header text, <html lang>, the saved
+    // choice, and that the open song opens again in the new language. Needs the song ode-to-joy-easy.
+    // At the end it puts back the language that was saved before. The tab title says PASS or FAIL.
+    const KEY = "piano-coach.lang";
+    const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const before = read();
+    const results = [];
+    function check(name, ok, detail = "") {
+      results.push(ok);
+      const item = document.createElement("li");
+      item.className = ok ? "pass" : "fail";
+      item.textContent = ok ? name : `${name}: ${detail}`;
+      document.getElementById("checks").append(item);
+    }
+    async function waitFor(test, ms = 10000) {
+      const end = performance.now() + ms;
+      while (performance.now() < end) {
+        try { if (test()) return true; } catch { /* not there yet */ }
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      return false;
+    }
+    const frame = document.getElementById("app");
+    const doc = () => frame.contentDocument;
+    const text = (selector) => doc()?.querySelector(selector)?.textContent ?? "";
+    const click = (code) => doc().querySelector(`[data-lang="${code}"]`).click();
+    const hasButton = (label) => [...doc().querySelectorAll("button")].some((b) => b.textContent === label);
+
+    try {
+      check("the app loads", await waitFor(() => doc().readyState === "complete" && doc().querySelector("[data-lang]")));
+      click("en");
+      check("English: header", await waitFor(() => text('.modes [data-mode="songs"]') === "Songs"), text('.modes [data-mode="songs"]'));
+      check("English: the song is open", await waitFor(() => text(".song-title").includes("Ode to Joy")), text(".song-title"));
+
+      click("nl");
+      check("Dutch: header", await waitFor(() => text('.modes [data-mode="songs"]') === "Liedjes"), text('.modes [data-mode="songs"]'));
+      check("Dutch: <html lang>", doc().documentElement.lang === "nl", doc().documentElement.lang);
+      check("Dutch: the NL button is pressed", doc().querySelector('[data-lang="nl"]').getAttribute("aria-pressed") === "true");
+      check("Dutch: the choice is saved", read() === "nl", String(read()));
+      check("Dutch: the song opens again", await waitFor(() => text(".back") === "Alle liedjes" && hasButton("Oefenen")), text(".back"));
+
+      click("ro");
+      check("Romanian: header", await waitFor(() => text('.modes [data-mode="notes"]') === "Citirea notelor"), text('.modes [data-mode="notes"]'));
+      check("Romanian: hand buttons", await waitFor(() => text('[data-hands="R"]') === "Mâna dreaptă"), text('[data-hands="R"]'));
+      check("Romanian: status", await waitFor(() => text(".status").includes("măsurile")), text(".status"));
+    } catch (error) {
+      check("no error", false, error.stack);
+    } finally {
+      try { if (before === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, before); } catch { /* optional */ }
+    }
+    check("the saved language is put back", read() === before, `${read()} instead of ${before}`);
+    const failures = results.filter((ok) => !ok).length;
+    document.title = failures ? `FAIL ${failures}/${results.length}` : `PASS ${results.length}/${results.length}`;
+  </script>
+</body>
+</html>

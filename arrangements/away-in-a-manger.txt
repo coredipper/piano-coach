@@ -1,0 +1,19 @@
+# Away in a Manger, tune "Mueller" (James R. Murray, 1887; the usual US tune), in F so the melody
+# stays on the staff. Melody checked against the Wikipedia score source.
+# Left hand: Bb2 (5) C3 (4) F3 (1).
+title: Away in a Manger
+composer: James R. Murray
+key: F
+time: 3/4
+tempo: 88
+pickup: 1
+R: C4/q^1 |
+R: F4/q^1 F4/q G4/e^2 A4/e^3 | F4/q^1 F4/q A4/e^2 Bb4/e^3 | C5/q^4 C5/q D5/q^5 | Bb4/h^3 G4/e^1 A4/e^2 |
+R: Bb4/q^3 Bb4/q C5/q^4 | A4/q^2 A4/q F4/e^1 A4/e^3 | G4/q^4 D4/q^1 F4/q^3 | E4/h^2 C4/q^1 |
+R: F4/q^1 F4/q G4/e^2 A4/e^3 | F4/q^1 F4/q A4/e^2 Bb4/e^3 | C5/q^4 C5/q D5/q^5 | Bb4/h^3 G4/e^1 A4/e^2 |
+R: Bb4/q^3 Bb4/q C5/q^4 | A4/q^2 A4/q F4/e^1 A4/e^3 | G4/q^4 D4/q^1 E4/q^2 | F4/h^3
+L: r/q |
+L: F3/h.^1 | F3/h. | C3/h.^4 | C3/h. |
+L: C3/h. | F3/h.^1 | Bb2/h.^5 | C3/h.^4 |
+L: F3/h.^1 | F3/h. | C3/h.^4 | C3/h. |
+L: C3/h. | F3/h.^1 | C3/h.^4 | F3/h^1
